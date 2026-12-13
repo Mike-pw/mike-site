@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campfire — Case study · Mike Noel</title>
+  <meta name="description" content="Campfire: a peer-to-peer messenger where friends verify each other in person. End-to-end encrypted, with no message servers, accounts, bots, algorithms or tracking.">
+  <link rel="canonical" href="https://mikenoel.dev/projects/campfire">
+  <link rel="alternate" type="text/markdown" href="/md/projects/campfire.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mike Noel">
+  <meta property="og:title" content="Campfire — Case study">
+  <meta property="og:description" content="A peer-to-peer messenger where friends verify each other in person.">
+  <meta property="og:url" content="https://mikenoel.dev/projects/campfire">
+  <meta property="og:image" content="https://mikenoel.dev/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mike Noel — Building reliable systems to automate the routine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=7">
+  <script src="/js/theme.js?v=2"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Campfire",
+    "description": "Peer-to-peer messenger where friends verify each other in person. No servers, accounts, bots, algorithms or tracking.",
+    "url": "https://mikenoel.dev/projects/campfire",
+    "codeRepository": "https://github.com/Mike-pw/campfire",
+    "programmingLanguage": "JavaScript",
+    "author": {
+      "@type": "Person",
+      "name": "Mike Noel",
+      "url": "https://mikenoel.dev/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/">Mike Noel</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/projects/" aria-current="true">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume">Resume</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="case-header">
+        <div class="container">
+          <p class="breadcrumb"><a href="/projects/">Projects</a></p>
+          <p class="status">Working prototype</p>
+          <h1>Campfire</h1>
+          <p class="tagline">Peer-to-peer messenger where friends verify each other in person. No servers, accounts, bots, algorithms or tracking.</p>
+          <ul class="case-links">
+            <li><a href="https://github.com/Mike-pw/campfire">Repo on GitHub</a></li>
+            <li class="note">No public live demo for now</li>
+          </ul>
+          <ul class="tags" aria-label="Stack">
+            <li>JavaScript</li>
+            <li>WebRTC</li>
+            <li>Vite</li>
+            <li>Cloudflare Pages</li>
+            <li>Web + Android</li>
+          </ul>
+        </div>
+      </header>
+
+      <div class="case-body container">
+        <div class="prose">
+          <section aria-labelledby="problem">
+            <h2 id="problem">The problem</h2>
+            <p>Most messaging runs through company servers built around accounts, algorithms and engagement.</p>
+          </section>
+
+          <section aria-labelledby="idea">
+            <h2 id="idea">The idea</h2>
+            <p>A small, private chat where the people using it are the network, contacts are met in person, and conversations disappear when everyone leaves.</p>
+          </section>
+
+          <section aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <ul>
+              <li><strong>Meet in person to connect.</strong> Two people pair by scanning a QR code, then read matching words aloud to confirm they're talking to the right person.</li>
+              <li><strong>Nothing to sign up for.</strong> There are no accounts, no phone numbers and no public directory to search.</li>
+              <li><strong>Phones talk directly.</strong> Messages go straight between devices and are end-to-end encrypted. There are no message servers.</li>
+              <li><strong>Conversations are temporary.</strong> A conversation disappears when everyone leaves it.</li>
+              <li><strong>Built for real groups of friends.</strong> Secret-ballot polls, account recovery through your friends, and delivery for people who were offline.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="hard">
+            <h2 id="hard">Hard problems</h2>
+            <ul>
+              <li><strong>Connecting phones directly.</strong> Home and mobile networks make it hard for two phones to reach each other without a server in the middle.</li>
+              <li><strong>Temporary, but not forgetful.</strong> Messages should truly disappear, yet a friend who drops off and comes back still needs to catch up on what they missed.</li>
+              <li><strong>Pairing that resists impersonation.</strong> With no accounts or directory, every contact is verified in person: a QR code scan, then matching words read aloud by both people.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="next">
+            <h2 id="next">What I'd do next</h2>
+            <p class="roadmap-note">Roadmap: these are designed but not built yet.</p>
+            <ul>
+              <li>Relaying and discovery run by the people using Campfire.</li>
+              <li>Larger groups.</li>
+              <li>A distributed, encrypted mailbox.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="built">
+            <h2 id="built">How it was built</h2>
+            <p>I wrote a spec first, then built Campfire with AI-assisted implementation, reviewing the work at the end of each milestone. It has a suite of 324 tests.</p>
+          </section>
+
+          <nav class="case-nav" aria-label="More projects">
+            <p>Previous project: <a href="/projects/carapace-cms">Carapace CMS</a>, a git-native CMS driven by MCP.</p>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Mike Noel</p>
+      <ul class="footer-links">
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/mike-noel-7843a832a/">LinkedIn</a></li>
+        <li><a href="https://github.com/Mike-pw">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

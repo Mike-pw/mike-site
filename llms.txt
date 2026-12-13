@@ -1,0 +1,16 @@
+# Mike Noel
+
+> Mike Noel is a software developer who builds web platforms, integrations and automation that take repetitive work off people's plates. Before software he spent 13 years in medical physics and radiation safety.
+
+Contact: https://mikenoel.dev/#contact · LinkedIn: https://www.linkedin.com/in/mike-noel-7843a832a/ · GitHub: https://github.com/Mike-pw
+
+## Pages
+
+- [Home](https://mikenoel.dev/md/index.md): who Mike is, featured projects, how he works, contact
+- [About](https://mikenoel.dev/md/about.md): career path from physics to software
+- [Resume](https://mikenoel.dev/md/resume.md): experience, projects and education
+
+## Projects
+
+- [Carapace CMS](https://mikenoel.dev/md/projects/carapace-cms.md): a git-native CMS driven by MCP; full HTML, every change versioned, no database or dashboard. Released on npm.
+- [Campfire](https://mikenoel.dev/md/projects/campfire.md): a peer-to-peer messenger where friends verify each other in person. Working prototype.
