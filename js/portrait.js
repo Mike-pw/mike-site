@@ -28,7 +28,8 @@
 
     var frames, COLS, CW, CH, font, styles = [], invert = false;
     var target = { yaw: 0, pitch: 0 }, cur = { yaw: 0, pitch: 0 };
-    var shownIdx = -1, shown, disp, entering = false, raf = 0;
+    var shownIdx = -1, disp, entering = false, raf = 0;
+    var seen = false, looked = false, rate = 0.35, directUntil = 0; // cursor known; first look done; morph speed
 
     function sizeCanvas() {
       var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -108,16 +109,30 @@
       cur.pitch += (target.pitch - cur.pitch) * 0.08;
       goal = pickGoal();
       if (shownIdx < 0) shownIdx = goal;
-      if (shownIdx !== goal) shownIdx = nextStep[goal * frames.length + shownIdx];
+      if (shownIdx !== goal) {
+        if (performance.now() < directUntil) { shownIdx = goal; rate = 0.15; } // first look: fade pose to pose
+        else shownIdx = nextStep[goal * frames.length + shownIdx];
+      }
       var g = frames[shownIdx].g, left = 0;
       for (var i = 0; i < g.length; i++) {
         var d = g[i] - disp[i];
-        if (d > 0.02 || d < -0.02) { disp[i] += d * 0.35; left++; } else disp[i] = g[i];
+        if (d > 0.02 || d < -0.02) { disp[i] += d * rate; left++; } else disp[i] = g[i];
       }
+      if (!left) rate = 0.35;
       drawGrid(disp);
       if (left || shownIdx !== goal || Math.abs(target.yaw - cur.yaw) > 0.003 || Math.abs(target.pitch - cur.pitch) > 0.003) raf = requestAnimationFrame(follow);
     }
     function wake() { if (!raf && !entering && frames) raf = requestAnimationFrame(follow); }
+
+    // For the first look after the entrance, the gaze still eases toward the cursor, but the face
+    // fades straight to the nearest recorded pose at each step instead of walking linked frames.
+    // The recording circles the centre pose rather than passing through it, so walking from the
+    // centre would swing the head up and around before it reached the cursor.
+    function lookNow() {
+      if (!frames || entering) return;
+      looked = true;
+      directUntil = performance.now() + 1200;
+    }
 
     // Cursor -> target gaze. Cursor to the right of the face turns it right; above makes it look up.
     // Each direction is scaled by the room on that side of the face (the portrait sits right of
@@ -133,15 +148,22 @@
       var r = canvas.getBoundingClientRect();
       target.yaw = axis(e.clientX, r.left + r.width * 0.5, window.innerWidth);
       target.pitch = axis(e.clientY, r.top + r.height * 0.32, window.innerHeight);
+      seen = true;
+      if (!looked) lookNow();
       wake();
     }
 
-    // Entrance: characters fly in from all over the viewport and settle into the portrait.
+    // Entrance: characters fly in from all over the viewport and settle into the portrait. The face
+    // keeps following the cursor while it assembles: characters fly to every cell any frame uses, and
+    // each landed cell shows the current pose (so a cell that pose leaves empty stays empty).
+    var cells; // per cell: a level it has in some frame, 0 if no frame uses it
     function entrance() {
       cancelAnimationFrame(raf); raf = 0;
-      entering = true;
-      var g = frames[shownIdx].g;
-      shown = new Uint8Array(g.length);
+      entering = true; looked = false;
+      // Cursor already known (e.g. the replay button was clicked): start out looking at it.
+      if (seen) { cur.yaw = target.yaw; cur.pitch = target.pitch; shownIdx = goal = pickGoal(); }
+      var n = frames[0].g.length, landed = new Uint8Array(n);
+      disp = new Float32Array(n);
       var overlay = document.createElement('canvas');
       overlay.className = 'portrait-swarm';
       overlay.setAttribute('aria-hidden', 'true');
@@ -151,11 +173,11 @@
       overlay.width = vw * dpr; overlay.height = vh * dpr;
       octx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var parts = [];
-      for (var i = 0; i < g.length; i++) {
-        if (!g[i]) continue;
+      var parts = [], g0 = frames[shownIdx].g;
+      for (var i = 0; i < n; i++) {
+        if (!cells[i]) continue;
         parts.push({
-          i: i, lv: lvl(g[i]),
+          i: i, lv: lvl(g0[i] || cells[i]),
           sx: Math.random() * vw * 1.2 - vw * 0.1, sy: Math.random() * vh * 1.2 - vh * 0.1,
           delay: Math.random() * 900, dur: 1100 + Math.random() * 600,
           swirl: (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 120),
@@ -165,6 +187,12 @@
       var startT = performance.now();
       function step(now) {
         var t = now - startT, r = canvas.getBoundingClientRect(), s = r.width / W, flying = 0;
+        // Look at the cursor. Pose changes go straight to the nearest frame: the swarm hides the
+        // jumps, and the morph below softens them.
+        cur.yaw += (target.yaw - cur.yaw) * 0.08;
+        cur.pitch += (target.pitch - cur.pitch) * 0.08;
+        shownIdx = goal = pickGoal();
+        var g = frames[shownIdx].g;
         octx.clearRect(0, 0, vw, vh);
         octx.font = (CH * 0.98 * s).toFixed(2) + 'px "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace';
         octx.textBaseline = 'top';
@@ -172,7 +200,7 @@
           var p = parts[j];
           if (p.done) continue;
           var k = (t - p.delay) / p.dur;
-          if (k >= 1) { p.done = true; shown[p.i] = g[p.i]; continue; }
+          if (k >= 1) { p.done = true; landed[p.i] = 1; disp[p.i] = g[p.i]; continue; }
           flying++;
           if (k <= 0) continue;
           var tx = r.left + (p.i % COLS) * CW * s, ty = r.top + Math.floor(p.i / COLS) * CH * s;
@@ -181,11 +209,13 @@
           octx.fillStyle = styles[p.lv];
           octx.fillText(RAMP[p.lv], p.sx + dx * e + (-dy / len) * sw, p.sy + dy * e + (dx / len) * sw);
         }
-        drawGrid(shown);
+        for (var c = 0; c < n; c++) if (landed[c]) disp[c] += (g[c] - disp[c]) * 0.35;
+        drawGrid(disp);
         if (flying) { raf = requestAnimationFrame(step); return; }
         overlay.remove();
         entering = false; raf = 0;
-        disp = Float32Array.from(shown); follow();
+        looked = seen; // already looking at the cursor if it moved during the entrance
+        follow();
       }
       raf = requestAnimationFrame(step);
     }
@@ -199,6 +229,8 @@
         return { yaw: f.yaw, pitch: f.pitch, t: f.t, g: g, n: f.n || [], w: f.w || [] };
       });
       sizeCanvas(); theme();
+      cells = new Uint8Array(frames[0].g.length);
+      frames.forEach(function (f) { for (var i = 0; i < f.g.length; i++) if (f.g[i] && !cells[i]) cells[i] = f.g[i]; });
       shownIdx = goal = pickGoal();
       disp = Float32Array.from(frames[shownIdx].g);
       if (reduce) { drawGrid(disp); return; }

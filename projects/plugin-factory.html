@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A plugin factory that runs while I'm not looking — Case study · Mike Noel</title>
+  <title>A plugin factory that runs while I'm not looking · Mike Noel</title>
   <meta name="description" content="How I run a plugin factory with scripts doing the work, AI used only for judgement, and about ten minutes of my day.">
   <link rel="canonical" href="https://mikenoel.dev/projects/plugin-factory">
   <link rel="alternate" type="text/markdown" href="/md/projects/plugin-factory.md">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mike Noel">
-  <meta property="og:title" content="A plugin factory that runs while I'm not looking — Case study">
+  <meta property="og:title" content="A plugin factory that runs while I'm not looking">
   <meta property="og:description" content="A plugin factory run as a pipeline: scripts do the work, AI is used only for judgement.">
   <meta property="og:url" content="https://mikenoel.dev/projects/plugin-factory">
   <meta property="og:image" content="https://mikenoel.dev/images/share.png">
@@ -101,17 +101,18 @@
 
           <section aria-labelledby="how">
             <h2 id="how">How it works</h2>
-            <p>One choice shapes the whole system: <strong>the control plane is scripts, not agents.</strong> No agent supervises another agent, and models run only where a decision needs judgement.</p>
+            <p><strong>The control plane is scripts, not agents.</strong> Models run only where a decision needs judgement.</p>
             <ul>
-              <li><strong>Checks before chat.</strong> If a script can decide it, a model never sees it. AI does three jobs: turning an approved spec into issues, turning one issue into one pull request, and reviewing that pull request. CI, merging, alarms and the daily brief are all scripts.</li>
-              <li><strong>Give the agents real tools.</strong> Developer runs have MCP servers for browser DevTools, so an agent can load the plugin in a real browser and read the console logs. There are also tools for reading Cloudflare logs and Search Console data.</li>
-              <li><strong>Test on what real sites run.</strong> Every pull request runs lint, unit and end-to-end tests, WordPress's own Plugin Check and a query budget, across PHP and WordPress versions from the oldest supported to trunk. A nightly run adds MySQL 8.0 and 8.4 alongside MariaDB, a Redis object cache and a low-memory host.</li>
-              <li><strong>Rules are code or they aren't rules.</strong> A prompt that says "never push to main" is a wish; a ruleset is a fact. The guardrails are rulesets, required checks and a gate that reads the files a pull request touches.</li>
-              <li><strong>Authority by risk, not by role.</strong> Content merges itself, code waits for the reviewer, and anything that defines the guardrails (workflows, rulesets, dependencies, uninstall code) waits for me.</li>
-              <li><strong>Fix once, never thirty times.</strong> The checks live in one public repo (<a href="https://github.com/Performant-Web/ci"><code>ci</code></a>) and every plugin repo calls them at a pinned commit. When a rule changes, it changes in one place.</li>
-              <li><strong>The ledger is GitHub.</strong> Issues, labels, pull requests and the Actions API are the state, the queue, the audit log and the metrics source. No new database, no new UI.</li>
-              <li><strong>Cheapest model first.</strong> The cheapest model is the floor, and moving up to a bigger one is a rule. Cost per merged pull request is the number I watch.</li>
-              <li><strong>Measure, don't guess.</strong> AI is bad at guessing how long things take, so nothing depends on its estimates. Every script logs what it did as one line, and the numbers in the daily brief come from those logs.</li>
+              <li><strong>Checks before chat.</strong> If a script can decide it, a model never sees it.</li>
+              <li><strong>Agents do three jobs.</strong> Turn a spec into issues, write the code, review the pull request.</li>
+              <li><strong>Real tools.</strong> MCP servers for browser DevTools and console logs, Cloudflare logs and Search Console.</li>
+              <li><strong>Tested like real sites.</strong> Every PHP and WordPress version from oldest supported to trunk; MySQL, MariaDB, Redis and low-memory hosts nightly.</li>
+              <li><strong>Rules are code.</strong> Rulesets and required checks, not prompts.</li>
+              <li><strong>Authority by risk.</strong> Content merges itself, code waits for review, guardrail changes wait for me.</li>
+              <li><strong>Fix once.</strong> Shared GitHub Actions workflows live in one public repo (<a href="https://github.com/Performant-Web/ci"><code>ci</code></a>), pinned in every plugin.</li>
+              <li><strong>GitHub is the ledger.</strong> Issues, labels and pull requests are the queue and the audit log.</li>
+              <li><strong>Adaptive Effort.</strong> Start on the cheapest model and escalate by rule; watch cost per merged pull request.</li>
+              <li><strong>Measure, don't guess.</strong> Numbers come from logs, never from AI estimates.</li>
             </ul>
           </section>
 
@@ -129,7 +130,7 @@
 
           <section aria-labelledby="day">
             <h2 id="day">What my day looks like</h2>
-            <p>One pinned document at 08:38: alarms, what needs me, what shipped, what's in flight, traffic, spend. Most days "needs me" is empty. Once a week I label a few <code>.github/</code> changes and read a scorecard. New plugins start with a spec I approve; everything after that is the pipeline.</p>
+            <p>One pinned document each morning: alarms, what needs me, what shipped, what's in flight, traffic, spend. Most days "needs me" is empty. Once a week I label a few <code>.github/</code> changes and read a scorecard. New plugins start with a spec I approve; everything after that is the pipeline.</p>
             <p>The plugins themselves have no AI, no telemetry and nothing off-site. Built with AI. Shipped without it.</p>
           </section>
 
