@@ -1,4 +1,4 @@
-# sitesignals
+# SiteSignals
 
 A Search Console MCP server you host yourself. Your agent reads your search data, and nothing passes through a third party.
 

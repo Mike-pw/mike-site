@@ -15,4 +15,4 @@ Contact: https://mikenoel.dev/#contact · LinkedIn: https://www.linkedin.com/in/
 - [Plugin Factory](https://mikenoel.dev/md/projects/plugin-factory.md): a pipeline that builds plugins while I'm not looking; scripts do the work and AI is used only for judgement. Live.
 - [Campfire](https://mikenoel.dev/md/projects/campfire.md): a peer-to-peer messenger where friends verify each other in person. Working prototype.
 - [Carapace CMS](https://mikenoel.dev/md/projects/carapace-cms.md): a git-native CMS driven by MCP; full HTML, every change versioned, no database or dashboard. Released on npm.
-- [sitesignals](https://mikenoel.dev/md/projects/sitesignals.md): an MCP server that gives AI agents your Search Console data, hosted under your own account. Analytics and Core Web Vitals are next. In progress.
+- [SiteSignals](https://mikenoel.dev/md/projects/sitesignals.md): an MCP server that gives AI agents your Search Console data, hosted under your own account. Analytics and Core Web Vitals are next. In progress.
