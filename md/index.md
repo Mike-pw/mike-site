@@ -1,4 +1,4 @@
-# Mike Noel — Software Developer
+# Mike Noel — Software Developer, Web Platforms and Automation
 
 ## Building reliable systems to automate the routine.
 
