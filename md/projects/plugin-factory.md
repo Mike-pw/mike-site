@@ -17,7 +17,7 @@ tags: [automation, github-actions, cloudflare-workers, ai-agents, wordpress]
 
 ## The problem
 
-I wanted to build WordPress plugins without it becoming a second job. The usual answer in 2026 is "use AI agents", and the usual failure is a person sitting in a chat window all day approving things. I wanted the opposite: a system where my part is reading one brief in the morning and saying yes to a handful of decisions, and where everything else is either a script or a reviewed pull request.
+I wanted to build WordPress plugins without it becoming a second job. The usual answer in 2026 is "use AI agents", and the usual failure is a person sitting in a chat window all day approving things. I wanted the opposite: a system where my part is reading one brief in the morning and saying yes or no to a handful of decisions, and where everything else is either a script or a reviewed pull request.
 
 ## How it works
 
