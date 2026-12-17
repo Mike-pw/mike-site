@@ -114,21 +114,36 @@
       <section class="resume-section" aria-labelledby="projects">
         <h2 id="projects">Projects</h2>
         <div class="resume-item">
+          <h3><a href="/projects/plugin-factory">Plugin Factory</a></h3>
+          <p class="resume-meta">GitHub Actions · Cloudflare Workers · AI agents · WordPress/PHP</p>
+          <ul>
+            <li>Built a pipeline that takes WordPress plugins from an approved spec to merged pull requests, with about ten minutes of my time a day.</li>
+            <li>Scripts run the control plane; agents only plan, write code and review, with tests written first and merges gated by CI and risk rules.</li>
+            <li>Shared GitHub Actions test every PHP and WordPress version, MySQL, MariaDB and Redis nightly; a daily brief reports alarms and spend.</li>
+          </ul>
+        </div>
+        <div class="resume-item">
           <h3><a href="/projects/carapace-cms">Carapace CMS</a></h3>
           <p class="resume-meta">TypeScript · MCP · Cloudflare Workers/Pages/R2 · npm</p>
           <ul>
-            <li>Published a CMS to npm: talk to an LLM and get a live page, with no database or admin UI.</li>
-            <li>AI edits in full HTML (not markdown) through MCP tools, with every change versioned in git.</li>
+            <li>Published a CMS to npm: talk to an LLM and get a live page in full HTML, with every change versioned in git.</li>
             <li>Hosted MCP server on Cloudflare Workers with GitHub OAuth, role-based access and an HTML allowlist.</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3><a href="/projects/sitesignals">sitesignals</a></h3>
+          <p class="resume-meta">TypeScript · MCP · Cloudflare Workers · Search Console API</p>
+          <ul>
+            <li>Self-hosted MCP server that gives AI agents Search Console data, with nothing passing through a third party.</li>
+            <li>One web-standard TypeScript core runs on Cloudflare Workers, Node, Bun and Deno; read-only by default.</li>
           </ul>
         </div>
         <div class="resume-item">
           <h3><a href="/projects/campfire">Campfire</a></h3>
           <p class="resume-meta">Web + Android · JavaScript · WebRTC · Vite · Cloudflare Pages</p>
           <ul>
-            <li>Built a privacy-first, end-to-end encrypted messenger with no message servers; phones connect directly.</li>
-            <li>Bot-resistant by design: every contact is verified in person by QR code, with no accounts, phone numbers or public directory.</li>
-            <li>Added secret-ballot polls, friend-based account recovery and offline delivery; 324 tests.</li>
+            <li>Encrypted messenger where phones connect directly and every contact is verified in person by QR code.</li>
+            <li>Secret-ballot polls, friend-based account recovery and offline delivery; 324 tests.</li>
           </ul>
         </div>
       </section>

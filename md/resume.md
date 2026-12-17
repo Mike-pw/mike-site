@@ -40,8 +40,10 @@ Radiation Safety Officer · Nov 2016 – Dec 2023; Medical Physics Associate · 
 
 ## Projects
 
-- **Carapace CMS** (TypeScript, MCP, Cloudflare Workers/Pages/R2, npm): a CMS published to npm. Talk to an LLM and get a live page, with no database or admin UI; full HTML edits through MCP tools, every change versioned in git. https://mikenoel.dev/projects/carapace-cms
-- **Campfire** (Web + Android, JavaScript, WebRTC, Vite): a privacy-first, end-to-end encrypted messenger with no message servers and in-person contact verification; 324 tests. https://mikenoel.dev/projects/campfire
+- **Plugin Factory** (GitHub Actions, Cloudflare Workers, AI agents, WordPress/PHP): Built a pipeline that takes WordPress plugins from an approved spec to merged pull requests, with about ten minutes of my time a day. Scripts run the control plane; agents only plan, write code and review, with tests written first and merges gated by CI and risk rules. Shared GitHub Actions test every PHP and WordPress version, MySQL, MariaDB and Redis nightly; a daily brief reports alarms and spend. https://mikenoel.dev/projects/plugin-factory
+- **Carapace CMS** (TypeScript, MCP, Cloudflare Workers/Pages/R2, npm): Published a CMS to npm: talk to an LLM and get a live page in full HTML, with every change versioned in git. Hosted MCP server on Cloudflare Workers with GitHub OAuth, role-based access and an HTML allowlist. https://mikenoel.dev/projects/carapace-cms
+- **sitesignals** (TypeScript, MCP, Cloudflare Workers, Search Console API): Self-hosted MCP server that gives AI agents Search Console data, with nothing passing through a third party. One web-standard TypeScript core runs on Cloudflare Workers, Node, Bun and Deno; read-only by default. https://mikenoel.dev/projects/sitesignals
+- **Campfire** (Web + Android, JavaScript, WebRTC, Vite, Cloudflare Pages): Encrypted messenger where phones connect directly and every contact is verified in person by QR code. Secret-ballot polls, friend-based account recovery and offline delivery; 324 tests. https://mikenoel.dev/projects/campfire
 
 ## Technical skills
 
