@@ -18,7 +18,7 @@ Marketers prototyped pages as Claude artifacts. I turned that HTML into React co
 
 ### [Plugin Factory](https://mikenoel.dev/projects/plugin-factory)
 
-A pipeline that builds plugins while I'm not looking. Scripts do the work, agents make only the judgement calls, and my part is about ten minutes a day.
+A pipeline that builds plugins while I sleep. Scripts do the work, agents make only the judgement calls, and my part is about ten minutes a day.
 
 - Status: live
 - Stack: GitHub Actions, Cloudflare Workers, Agents, WordPress

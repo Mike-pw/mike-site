@@ -1,5 +1,5 @@
 ---
-title: "A plugin factory that runs while I'm not looking"
+title: "A plugin factory that runs while I sleep"
 summary: "How I run a plugin factory with scripts doing the work, AI used only for judgement, and about ten minutes of my day."
 date: 2026-12-13
 status: live
@@ -11,7 +11,7 @@ links:
 tags: [automation, github-actions, cloudflare-workers, ai-agents, wordpress]
 ---
 
-# A plugin factory that runs while I'm not looking
+# A plugin factory that runs while I sleep
 
 **Search phrase this answers:** "run a software company with AI agents and GitHub Actions"
 
