@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=7">
+  <link rel="stylesheet" href="/css/styles.css?v=8">
   <script src="/js/theme.js?v=2"></script>
   <script src="/js/portrait.js?v=14" defer></script>
   <script type="application/ld+json">
@@ -65,7 +65,7 @@
         <h1 id="hero-title">Building reliable systems to automate the routine.</h1>
         <p class="hero-sub">I'm Mike, a software developer who builds web platforms, integrations and automation that take repetitive work off people's plates.</p>
         <div class="button-row">
-          <a class="button button-primary" href="/projects/">See projects</a>
+          <a class="button button-primary" href="#experience">See experience</a>
           <a class="button button-secondary" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -75,7 +75,7 @@
       </div>
     </section>
 
-    <section class="section container" aria-labelledby="experience-title">
+    <section class="section container" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <ol class="timeline">
         <li>
@@ -83,7 +83,7 @@
             <h3>LinearB</h3>
             <p class="timeline-meta"><span class="timeline-role">Senior Web Developer, Marketing</span><span class="timeline-role">Web Developer</span><span class="timeline-date">2023 – present · Canada</span></p>
           </div>
-          <p>Sole developer of the marketing platform. Led the rebrand and rebuild of a 1,300-page headless Next.js site with perfect Core Web Vitals. Shipped a production MCP server that let AI agents work with the CMS behind role-based access and human approval, a single lead pipeline for every form into Marketo, scheduled Playwright QA, and a markdown copy of every page for AI search.</p>
+          <p>Sole developer of the marketing platform. Led the rebrand and rebuild of a 1,300-page headless Next.js site with perfect Core Web Vitals. Shipped a production MCP server that let AI agents work with the CMS behind role-based access and human approval, a single lead pipeline for every form into Marketo, scheduled Playwright QA, and a markdown copy of every page for LLM crawlers.</p>
         </li>
         <li>
           <div class="timeline-head">
@@ -116,8 +116,8 @@
         <li>
           <article class="card">
             <p class="status">LinearB</p>
-            <h3>AI agents with guardrails</h3>
-            <p class="card-tagline">I built a production MCP server that connected AI agents to our CMS, Search Console and Vercel logs, so the marketing team could hand real work to AI safely. Access was role-based, every change waited for a person to approve it before going live, and every action was written to an audit log. Webhooks plugged it into the tools the team already used, first Asana and later Slack, so everyone could see what the agents were doing.</p>
+            <h3>Agents with guardrails</h3>
+            <p class="card-tagline">I built a production MCP server that connected agents to our CMS, Search Console and Vercel logs. Access was role-based, a person approved every change before it went live, and every action was logged.</p>
             <ul class="tags" aria-label="Built with">
               <li>MCP</li>
               <li>OAuth</li>
@@ -130,8 +130,8 @@
         <li>
           <article class="card">
             <p class="status">LinearB</p>
-            <h3>From AI prototypes to branded components</h3>
-            <p class="card-tagline">Marketers built pages and interactive pieces themselves as Claude artifacts. I turned that HTML into dynamic React components that followed our brand guidelines, cutting out the usual design-in-Figma-then-build handoff. I also built a brand skill so AI could produce on-brand assets, animations and interactive pieces on its own.</p>
+            <h3>From prototypes to branded components</h3>
+            <p class="card-tagline">Marketers prototyped pages as Claude artifacts. I turned that HTML into React components that followed our brand guidelines, skipping the usual Figma handoff, and built a brand skill so Claude could produce on-brand assets on its own.</p>
             <ul class="tags" aria-label="Built with">
               <li>React</li>
               <li>Next.js</li>
@@ -148,18 +148,18 @@
       <ul class="card-grid">
         <li>
           <article class="card">
-            <p class="status">Released</p>
-            <h3><a href="/projects/carapace-cms">Carapace CMS</a></h3>
-            <p class="card-tagline">Talk to an LLM, get a webpage. A git-native CMS driven by MCP: full HTML, every change versioned, no database or dashboard.</p>
+            <p class="status">Live</p>
+            <h3><a href="/projects/plugin-factory">Plugin Factory</a></h3>
+            <p class="card-tagline">A pipeline that builds plugins while I'm not looking. Scripts do the work, agents make only the judgement calls, and my part is about ten minutes a day.</p>
             <ul class="tags" aria-label="Stack">
-              <li>TypeScript</li>
-              <li>MCP</li>
-              <li>Cloudflare Workers/Pages/R2</li>
-              <li>npm</li>
+              <li>GitHub Actions</li>
+              <li>Cloudflare Workers</li>
+              <li>Agents</li>
+              <li>WordPress</li>
             </ul>
             <p class="card-links">
-              <a href="/projects/carapace-cms">Read the case study<span class="visually-hidden"> for Carapace CMS</span></a>
-              <a href="https://github.com/Mike-pw/carapace-cms">View the repo<span class="visually-hidden"> for Carapace CMS</span></a>
+              <a href="/projects/plugin-factory">Read the case study<span class="visually-hidden"> for Plugin Factory</span></a>
+              <a href="https://github.com/Performant-Web">View the repos<span class="visually-hidden"> for Plugin Factory</span></a>
             </p>
           </article>
         </li>
@@ -182,6 +182,7 @@
           </article>
         </li>
       </ul>
+      <p class="section-more">Also: <a href="/projects/carapace-cms">Carapace CMS</a>, a git-native CMS driven by MCP · <a href="https://github.com/Performant-Web/sitesignals">sitesignals</a>, a Search Console MCP server · <a href="/projects/">All projects</a></p>
     </section>
 
     <section class="section container" aria-labelledby="work-title">

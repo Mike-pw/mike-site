@@ -20,7 +20,7 @@ sitemap.xml, robots.txt, llms.txt
 _headers              Cloudflare Pages security headers (CSP etc.) and caching
 ```
 
-The shared header and footer are copied into each page by hand. When you change one, change it in all seven HTML files.
+The shared header and footer are copied into each page by hand. When you change one, change it in all eight HTML files.
 
 ## Run locally
 

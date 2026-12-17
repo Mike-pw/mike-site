@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Mike Noel</title>
-  <meta name="description" content="Projects by Mike Noel: Carapace CMS, a git-native CMS driven by MCP, and Campfire, a peer-to-peer messenger with in-person pairing.">
+  <meta name="description" content="Projects by Mike Noel: a plugin factory run by scripts, Campfire, a peer-to-peer messenger, Carapace CMS, a git-native CMS driven by MCP, and sitesignals, Search Console for AI agents.">
   <link rel="canonical" href="https://mikenoel.dev/projects/">
   <link rel="alternate" type="text/markdown" href="/md/projects/index.md">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mike Noel">
   <meta property="og:title" content="Projects · Mike Noel">
-  <meta property="og:description" content="Case studies of Carapace CMS and Campfire.">
+  <meta property="og:description" content="Case studies of Plugin Factory, Campfire and Carapace CMS.">
   <meta property="og:url" content="https://mikenoel.dev/projects/">
   <meta property="og:image" content="https://mikenoel.dev/images/share.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=7">
+  <link rel="stylesheet" href="/css/styles.css?v=8">
   <script src="/js/theme.js?v=2"></script>
 </head>
 <body>
@@ -46,27 +46,28 @@
 
   <main id="main">
     <header class="page-header container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Projects</nav>
       <h1>Projects</h1>
-      <p>Two things I designed and built end to end. Each case study covers the problem, the idea, the hard parts and what's next.</p>
+      <p>Things I designed and built end to end. Each case study covers the problem, the idea and how it works.</p>
     </header>
 
     <section class="container section" aria-label="Project list">
       <ul class="card-grid">
         <li>
           <article class="card">
-            <p class="status">Released</p>
-            <h2 class="card-title"><a href="/projects/carapace-cms">Carapace CMS</a></h2>
-            <p class="card-tagline">Talk to an LLM, get a webpage. A git-native CMS driven by MCP: full HTML, every change versioned, no database or dashboard.</p>
+            <p class="status">Live</p>
+            <h2 class="card-title"><a href="/projects/plugin-factory">Plugin Factory</a></h2>
+            <p class="card-tagline">A pipeline that builds plugins while I'm not looking. Scripts do the work, agents make only the judgement calls, and my part is about ten minutes a day.</p>
             <ul class="tags" aria-label="Stack">
-              <li>TypeScript</li>
-              <li>MCP</li>
-              <li>Cloudflare Workers/Pages/R2</li>
-              <li>npm</li>
+              <li>GitHub Actions</li>
+              <li>Cloudflare Workers</li>
+              <li>Agents</li>
+              <li>WordPress</li>
             </ul>
             <p class="card-links">
-              <a href="/projects/carapace-cms">Read the case study<span class="visually-hidden"> for Carapace CMS</span></a>
-              <a href="https://carapace-cms.com">Live site<span class="visually-hidden"> for Carapace CMS</span></a>
-              <a href="https://github.com/Mike-pw/carapace-cms">View the repo<span class="visually-hidden"> for Carapace CMS</span></a>
+              <a href="/projects/plugin-factory">Read the case study<span class="visually-hidden"> for Plugin Factory</span></a>
+              <a href="https://performantweb.com">Live site<span class="visually-hidden"> for Plugin Factory</span></a>
+              <a href="https://github.com/Performant-Web">View the repos<span class="visually-hidden"> for Plugin Factory</span></a>
             </p>
           </article>
         </li>
@@ -88,7 +89,45 @@
             </p>
           </article>
         </li>
+        <li>
+          <article class="card">
+            <p class="status">Released</p>
+            <h2 class="card-title"><a href="/projects/carapace-cms">Carapace CMS</a></h2>
+            <p class="card-tagline">Talk to an LLM, get a webpage. A git-native CMS driven by MCP: full HTML, every change versioned, no database or dashboard.</p>
+            <ul class="tags" aria-label="Stack">
+              <li>TypeScript</li>
+              <li>MCP</li>
+              <li>Cloudflare Workers/Pages/R2</li>
+              <li>npm</li>
+            </ul>
+            <p class="card-links">
+              <a href="/projects/carapace-cms">Read the case study<span class="visually-hidden"> for Carapace CMS</span></a>
+              <a href="https://carapace-cms.com">Live site<span class="visually-hidden"> for Carapace CMS</span></a>
+              <a href="https://github.com/Mike-pw/carapace-cms">View the repo<span class="visually-hidden"> for Carapace CMS</span></a>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <p class="status">In progress</p>
+            <h2 class="card-title"><a href="https://github.com/Performant-Web/sitesignals">sitesignals</a></h2>
+            <p class="card-tagline">An MCP server that gives AI agents your Search Console data, hosted under your own account. Analytics and Core Web Vitals are next.</p>
+            <ul class="tags" aria-label="Stack">
+              <li>TypeScript</li>
+              <li>MCP</li>
+              <li>Cloudflare Workers</li>
+              <li>Search Console</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/Performant-Web/sitesignals">View the repo<span class="visually-hidden"> for sitesignals</span></a>
+            </p>
+          </article>
+        </li>
       </ul>
+      <div class="button-row">
+        <a class="button button-primary" href="/#experience">See experience</a>
+        <a class="button button-secondary" href="/#contact">Get in touch</a>
+      </div>
     </section>
   </main>
 

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A plugin factory that runs while I'm not looking — Case study · Mike Noel</title>
+  <meta name="description" content="How I run a plugin factory with scripts doing the work, AI used only for judgement, and about ten minutes of my day.">
+  <link rel="canonical" href="https://mikenoel.dev/projects/plugin-factory">
+  <link rel="alternate" type="text/markdown" href="/md/projects/plugin-factory.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mike Noel">
+  <meta property="og:title" content="A plugin factory that runs while I'm not looking — Case study">
+  <meta property="og:description" content="A plugin factory run as a pipeline: scripts do the work, AI is used only for judgement.">
+  <meta property="og:url" content="https://mikenoel.dev/projects/plugin-factory">
+  <meta property="og:image" content="https://mikenoel.dev/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mike Noel — Building reliable systems to automate the routine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css?v=8">
+  <script src="/js/theme.js?v=2"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A plugin factory that runs while I'm not looking",
+    "description": "How I run a plugin factory with scripts doing the work, AI used only for judgement, and about ten minutes of my day.",
+    "url": "https://mikenoel.dev/projects/plugin-factory",
+    "datePublished": "2026-12-13",
+    "author": {
+      "@type": "Person",
+      "name": "Mike Noel",
+      "url": "https://mikenoel.dev/"
+    },
+    "about": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Performant CI",
+        "codeRepository": "https://github.com/Performant-Web/ci"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Performant Cron Manager",
+        "codeRepository": "https://github.com/Performant-Web/performant-cron-manager"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/">Mike Noel</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/projects/" aria-current="true">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume">Resume</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="case-header">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/projects/">Projects</a></nav>
+          <p class="status">Live</p>
+          <h1>A plugin factory that runs while I'm not looking</h1>
+          <p class="tagline">How I run a plugin factory with scripts doing the work, AI used only for judgement, and about ten minutes of my day.</p>
+          <ul class="case-links">
+            <li><a href="https://performantweb.com">performantweb.com</a></li>
+            <li><a href="https://github.com/Performant-Web">Repos on GitHub</a></li>
+          </ul>
+          <ul class="tags" aria-label="Stack">
+            <li>GitHub Actions</li>
+            <li>Cloudflare Workers</li>
+            <li>AI agents</li>
+            <li>WordPress</li>
+          </ul>
+        </div>
+      </header>
+
+      <div class="case-body container">
+        <div class="prose">
+          <section aria-labelledby="problem">
+            <h2 id="problem">The problem</h2>
+            <p>I wanted to build WordPress plugins without it becoming a second job. The usual answer in 2026 is "use AI agents", and the usual failure is a person sitting in a chat window all day approving things. I wanted the opposite: a system where my part is reading one brief in the morning and saying yes to a handful of decisions, and where everything else is either a script or a reviewed pull request.</p>
+          </section>
+
+          <section aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <p>One choice shapes the whole system: <strong>the control plane is scripts, not agents.</strong> No agent supervises another agent, and models run only where a decision needs judgement.</p>
+            <ul>
+              <li><strong>Checks before chat.</strong> If a script can decide it, a model never sees it. AI does three jobs: turning an approved spec into issues, turning one issue into one pull request, and reviewing that pull request. CI, merging, alarms and the daily brief are all scripts.</li>
+              <li><strong>Give the agents real tools.</strong> Developer runs have MCP servers for browser DevTools, so an agent can load the plugin in a real browser and read the console logs. There are also tools for reading Cloudflare logs and Search Console data.</li>
+              <li><strong>Test on what real sites run.</strong> Every pull request runs lint, unit and end-to-end tests, WordPress's own Plugin Check and a query budget, across PHP and WordPress versions from the oldest supported to trunk. A nightly run adds MySQL 8.0 and 8.4 alongside MariaDB, a Redis object cache and a low-memory host.</li>
+              <li><strong>Rules are code or they aren't rules.</strong> A prompt that says "never push to main" is a wish; a ruleset is a fact. The guardrails are rulesets, required checks and a gate that reads the files a pull request touches.</li>
+              <li><strong>Authority by risk, not by role.</strong> Content merges itself, code waits for the reviewer, and anything that defines the guardrails (workflows, rulesets, dependencies, uninstall code) waits for me.</li>
+              <li><strong>Fix once, never thirty times.</strong> The checks live in one public repo (<a href="https://github.com/Performant-Web/ci"><code>ci</code></a>) and every plugin repo calls them at a pinned commit. When a rule changes, it changes in one place.</li>
+              <li><strong>The ledger is GitHub.</strong> Issues, labels, pull requests and the Actions API are the state, the queue, the audit log and the metrics source. No new database, no new UI.</li>
+              <li><strong>Cheapest model first.</strong> The cheapest model is the floor, and moving up to a bigger one is a rule. Cost per merged pull request is the number I watch.</li>
+              <li><strong>Measure, don't guess.</strong> AI is bad at guessing how long things take, so nothing depends on its estimates. Every script logs what it did as one line, and the numbers in the daily brief come from those logs.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="flow">
+            <h2 id="flow">How a change flows</h2>
+            <ol>
+              <li>I approve a <strong>spec</strong> (one label on an issue). That is the last time a person is required.</li>
+              <li>A <strong>planner</strong> run breaks the spec into issues with the decisions already made.</li>
+              <li>A Cloudflare Worker fires <strong>developer runs</strong> on a schedule. Each run picks the oldest ready issue, writes the failing test first, and opens a pull request with auto-merge on.</li>
+              <li><strong>CI</strong> and the <strong>risk gate</strong> run on the pull request.</li>
+              <li>A <strong>reviewer</strong> app reads the diff against the issue and the spec, and approves or asks for changes.</li>
+              <li><strong>Alarms</strong> every half hour and a <strong>daily brief</strong> in one pinned document tell me what happened.</li>
+            </ol>
+          </section>
+
+          <section aria-labelledby="day">
+            <h2 id="day">What my day looks like</h2>
+            <p>One pinned document at 08:38: alarms, what needs me, what shipped, what's in flight, traffic, spend. Most days "needs me" is empty. Once a week I label a few <code>.github/</code> changes and read a scorecard. New plugins start with a spec I approve; everything after that is the pipeline.</p>
+            <p>The plugins themselves have no AI, no telemetry and nothing off-site. Built with AI. Shipped without it.</p>
+          </section>
+
+          <nav class="case-nav" aria-label="More projects">
+            <p>Next project: <a href="/projects/campfire">Campfire</a>, a peer-to-peer messenger with in-person pairing.</p>
+            <p><a href="/projects/">All projects</a> · <a href="/">Home</a></p>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Mike Noel</p>
+      <ul class="footer-links">
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/mike-noel-7843a832a/">LinkedIn</a></li>
+        <li><a href="https://github.com/Mike-pw">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
